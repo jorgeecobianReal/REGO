@@ -565,7 +565,6 @@ html.dialog-open { overflow: hidden; scrollbar-gutter: stable; }
 .handle .icon { width: 26px; height: 26px; align-self: center; color: var(--muted); transition: transform .5s var(--ease), color .3s; }
 .handle:hover .icon { transform: translate(4px, -4px); color: var(--ink); }
 @media (hover: hover) { .handle:hover { padding-left: 12px; } }
-.social__videos { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-top: 56px; }
 
 /* ---------- Preguntas ---------- */
 .faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
@@ -858,8 +857,7 @@ html.dialog-open { overflow: hidden; scrollbar-gutter: stable; }
 /* Cada sección se pinta por separado: el viento y el agua no obligan a repintar el resto */
 main > section { contain: layout paint; }
 
-/* Instagram es la cuenta principal; TikTok, la secundaria */
-.handle[data-social="tiktok"] .handle__name { font-size: clamp(1.3rem, .9rem + 1.6vw, 2.2rem); color: var(--muted); }
+/* Instagram, en el pie del menú móvil, con el color del texto */
 .mobile-menu__foot a[data-social="instagram"] { color: var(--ink); }
 
 /* Recetario: enlace a Instagram bajo la lista */

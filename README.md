@@ -56,7 +56,7 @@ Discretas. Las entradas ocurren una sola vez; el viento de la portada, el agua d
 | Recetario | 13 recetas con filtros, buscador por ingrediente y ficha completa en ventana; cada receta tiene su enlace |
 | Nutrición | Cinco ideas clave y etiqueta nutricional por 100 g (USDA FoodData Central) |
 | Pequeno dicionario | Doce palabras gallegas del campo (*socalco*, *brétema*, *orballo*, *chuvia*, *leira*, *enxerto*, *colleita*, *sachar*, *eido*, *lentura*, *esterco* y *xeada*) |
-| Síguenos | Enlaces a Instagram (la cuenta principal, más destacada) y TikTok, con tres fotos de la finca en postales |
+| Síguenos | Enlace a Instagram (@regodoscampos), la única red de la web, con tres fotos de la finca en postales |
 | Preguntas | Doce preguntas frecuentes, empezando por la aclaración de que la finca no vende |
 
 ## Tecnología
@@ -83,21 +83,19 @@ python3 tools/rego_band.py && python3 tools/build.py   # tras cambiar una lámin
 
 Solo usa la biblioteca estándar de Python. La imagen para redes (`assets/img/og-image.png`) sale de `tools/og.html` con `tools/og.js` (Playwright).
 
-## Cambiar redes y temporada
+## Cambiar Instagram y temporada
 
 Todo está en `assets/js/config.js`:
 
 ```js
 window.REGO_CONFIG = {
-  tiktok: 'regodoscampos2',
   instagram: 'regodoscampos',
-  tiktokVideos: [],             // enlaces de vídeos para incrustar
   fotos: { cartel: '', ... },   // cambiar fotos de las postales (ver abajo)
   temporada: { Hass: [12, 1, 2, 3, 4, 5], Bacon: [10, 11, 12, 1] }
 };
 ```
 
-- Si se añaden enlaces en `tiktokVideos`, la web los incrusta debajo de los enlaces de Síguenos.
+- La web solo enlaza a Instagram. Si cambia el usuario, conviene cambiarlo también en `tools/index.tpl`, que es lo que se ve sin JavaScript.
 - `temporada` admite cualquier variedad y cualquier lista de meses. El calendario, la frase de temporada, el dato «Ahora» de la portada y las fichas de variedades se actualizan solos.
 - Si `config.js` tiene un error (una coma o unas comillas de menos), la web no se rompe: el calendario se oculta, quedan los textos de temporada escritos en la página y la consola del navegador avisa.
 
@@ -153,12 +151,12 @@ Abrir `index.html` directamente desde el disco también funciona.
 
 ## Pendiente de confirmar con la finca
 
-Desde el entorno de trabajo no se pudo abrir TikTok ni Instagram, así que estos puntos se redactaron con información general sobre el aguacate gallego y deben revisarse:
+Desde el entorno de trabajo no se pudo abrir Instagram, así que estos puntos se redactaron con información general sobre el aguacate gallego y deben revisarse:
 
 1. **Variedades y meses de cosecha.** El calendario usa Hass y Bacon con fechas orientativas.
 2. **Afirmaciones sobre la forma de trabajar**: recogida a mano, riego solo en verano, plantones injertados y cosecha decidida mirando el árbol.
 3. **Recetas**: son propuestas de la web; conviene revisarlas o sustituirlas por las que la finca enseñe en sus vídeos.
-4. **Lo que se ve en las redes** (Síguenos y pie): la recogida a mano, cómo se decide la cosecha, los días de brétema y las recetas.
+4. **Lo que se ve en Instagram** (Síguenos y pie): la recogida a mano, cómo se decide la cosecha, los días de brétema y las recetas.
 
 ## Estructura
 
@@ -166,7 +164,7 @@ Desde el entorno de trabajo no se pudo abrir TikTok ni Instagram, así que estos
 index.html              Página generada (incluye las láminas SVG)
 tools/                  Plantilla, generadores de láminas e imagen para redes
 assets/css/styles.css   Estilos, paleta, tipografías y modo oscuro
-assets/js/config.js     Redes, cambios de fotos y temporada
+assets/js/config.js     Instagram, cambios de fotos y temporada
 assets/js/recetas.js    Recetario
 assets/js/main.js       Interacción, punteado, paisaje y animaciones
 assets/fonts/           Spectral y Hanken Grotesk (WOFF2) con sus licencias

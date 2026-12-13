@@ -29,7 +29,6 @@
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
 
   var clean = function (v) { return String(v || '').trim().replace(/^@/, ''); };
-  var TIKTOK = clean(C.tiktok);
   var INSTAGRAM = clean(C.instagram);
 
   // Números pseudoaleatorios con semilla: las láminas salen siempre iguales
@@ -43,35 +42,17 @@
      1. Contenido que sale de config.js
      ------------------------------------------------------------------ */
   function applyConfig() {
-    $$('[data-social="tiktok"]').forEach(function (a) { if (TIKTOK) a.href = 'https://www.tiktok.com/@' + TIKTOK; });
     $$('[data-social="instagram"]').forEach(function (a) { if (INSTAGRAM) a.href = 'https://www.instagram.com/' + INSTAGRAM + '/'; });
-    $$('[data-handle="tiktok"]').forEach(function (el) { if (TIKTOK) el.textContent = '@' + TIKTOK; });
     $$('[data-handle="instagram"]').forEach(function (el) { if (INSTAGRAM) el.textContent = '@' + INSTAGRAM; });
-
-    var videos = (C.tiktokVideos || []).filter(Boolean);
-    var box = $('.social__videos');
-    if (videos.length && box) {
-      box.innerHTML = videos.map(function (url) {
-        var id = (String(url).match(/video\/(\d+)/) || [])[1];
-        if (!id) return '';
-        return '<blockquote class="tiktok-embed" cite="' + esc(url) + '" data-video-id="' + id + '">' +
-          '<section><a href="' + esc(url) + '" target="_blank" rel="noopener">Ver vídeo en TikTok</a></section></blockquote>';
-      }).join('');
-      box.hidden = false;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.tiktok.com/embed.js';
-      document.body.appendChild(s);
-    }
 
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-    // Los perfiles del JSON-LD de Organization salen también de config.js
+    // El perfil del JSON-LD de Organization sale también de config.js
     var ld = $('script[type="application/ld+json"]');
     if (ld) {
       try {
         var org = JSON.parse(ld.textContent);
-        org.sameAs = [INSTAGRAM && 'https://www.instagram.com/' + INSTAGRAM + '/', TIKTOK && 'https://www.tiktok.com/@' + TIKTOK].filter(Boolean);
+        if (INSTAGRAM) org.sameAs = ['https://www.instagram.com/' + INSTAGRAM + '/'];
         ld.textContent = JSON.stringify(org);
       } catch (e) { /* se queda el JSON-LD escrito en index.html */ }
     }

@@ -1,22 +1,15 @@
 /**
  * Rego dos Campos · configuración editable
  * ---------------------------------------------------------------
- * Cambia aquí las redes sociales, las fotos de las postales y la temporada.
+ * Cambia aquí la cuenta de Instagram, las fotos de las postales y la temporada.
  * Con JavaScript, la web actualiza sola los enlaces, los datos para
  * buscadores, las postales y el calendario.
  * Los enlaces escritos en index.html son el respaldo sin JavaScript:
- * si cambia un usuario, conviene cambiarlo también allí.
+ * si cambia el usuario, conviene cambiarlo también allí.
  */
 window.REGO_CONFIG = {
-  // Usuario de TikTok, sin la @
-  tiktok: 'regodoscampos2',
-
   // Usuario de Instagram, sin la @
   instagram: 'regodoscampos',
-
-  // Vídeos de TikTok para mostrar en la web. Pega enlaces completos, por ejemplo:
-  // 'https://www.tiktok.com/@regodoscampos2/video/7300000000000000000'
-  tiktokVideos: [],
 
   // Fotos de las postales. Las nueve ya están puestas (assets/img/fotos/).
   // Para cambiar una, lo más sencillo es sustituir su archivo por otro con el mismo nombre.
