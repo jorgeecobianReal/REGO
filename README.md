@@ -144,6 +144,21 @@ Abrir `index.html` directamente desde el disco también funciona.
 
 ## Publicar
 
+La web se publica con **IONOS Deploy Now**, conectado a este repositorio: cada cambio que llega a la rama `main` se publica solo, en uno o dos minutos.
+
+Para crear el proyecto (una sola vez, desde la cuenta de IONOS):
+
+1. En Deploy Now, conectar la cuenta de GitHub e instalar la aplicación *IONOS Deploy Now* solo en este repositorio (`REGO`).
+2. Elegir el repositorio como origen y, como tipo, **proyecto estático** (HTML sin compilación).
+3. En la configuración de compilación: sin comando de compilación y con la carpeta de publicación en la raíz (`./`), donde está `index.html`.
+4. Revisar y crear. El primer despliegue sale solo, con una dirección de prueba de IONOS.
+5. En el detalle del proyecto, conectar el dominio de IONOS. El certificado SSL es gratuito y automático.
+
+La rama de producción es `main`. Deploy Now añade al repositorio sus propios archivos (`.github/workflows/…` y `.deploy-now/…`): no hay que borrarlos. Las demás ramas se publican como pruebas, con su propia dirección.
+
+Otras opciones, sin Deploy Now:
+
+- **Hosting web de IONOS o cualquier otro**: subir por SFTP `index.html`, `robots.txt` y la carpeta `assets`.
 - **GitHub Pages**: *Settings → Pages → Deploy from a branch*, rama `main`, carpeta `/ (root)`.
 - **Netlify o Vercel**: arrastrar la carpeta del proyecto, sin configuración de build.
 - En cuanto se conozca la dirección pública (también en GitHub Pages), escríbela en `SITE_URL`, al principio de `tools/build.py`, y vuelve a generar la página. Así se añaden la URL canónica, `og:url`, la imagen para redes con dirección completa (WhatsApp, LinkedIn o X no muestran la vista previa con rutas relativas) y la `url` de los datos estructurados.
