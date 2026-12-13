@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # Dirección pública de la web, terminada en «/» (p. ej. https://regodoscampos.gal/).
 # Con ella se escriben la URL canónica, og:url, la imagen para redes con dirección completa
 # y la «url» de los datos estructurados. Vacía, la página se genera sin esas etiquetas.
-SITE_URL = ''
+SITE_URL = 'https://regodoscampos.es/'
 
 
 def load(name):
