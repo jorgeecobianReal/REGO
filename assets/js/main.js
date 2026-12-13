@@ -355,9 +355,9 @@
      ------------------------------------------------------------------ */
   var WIND = {
     //        frecuencia (Hz), amortiguación, grados por unidad de viento, turbulencia
-    twig:  { f: 1.15, z: .3,  gain: .6,  turb: .5 },
-    leaf:  { f: 2.3,  z: .14, gain: 4.6, turb: 1.7 },
-    fruit: { f: .58,  z: .07, gain: 3.6, turb: .35 }
+    twig:  { f: .8,   z: .18, gain: 2.2, turb: .8 },
+    leaf:  { f: 2.1,  z: .12, gain: 6.2, turb: 2.3 },
+    fruit: { f: .55,  z: .05, gain: 5.2, turb: .45 }
   };
   var windGo = null;   // lo llama la línea de tiempo del dibujo de la portada al terminar
   function initWind() {
@@ -388,7 +388,7 @@
       }
       var turb = (Math.sin(1.9 * t + ph) + .6 * Math.sin(3.7 * t + 2 * ph) + .35 * Math.sin(6.3 * t + 3 * ph) + .3 * Math.sin(11.3 * t + 4 * ph) + .2 * Math.sin(17.9 * t + 5 * ph)) * .16 * (.45 + g);
       // Remolinos lentos, algo por debajo del ritmo propio del fruto: lo mecen a un lado y a otro
-      var sway = .2 * Math.sin(2.64 * t + ph) * (.6 + .4 * Math.sin(.13 * t + ph));
+      var sway = .3 * Math.sin(2.64 * t + ph) * (.6 + .4 * Math.sin(.13 * t + ph));
       return base + g + sway + turb * turbW;
     };
 
@@ -396,13 +396,13 @@
       clock += dt;
       if (clock > nextGust) {
         // Rachas cortas: al soltar, el fruto vuelve y se pasa un poco al otro lado
-        gusts.push({ t0: clock, amp: .35 + Math.random() * .45, rise: .6 + Math.random() * .5, decay: 1 + Math.random() });
-        nextGust = clock + 2.8 + Math.random() * 3.7;
+        gusts.push({ t0: clock, amp: .4 + Math.random() * .5, rise: .6 + Math.random() * .5, decay: 1 + Math.random() });
+        nextGust = clock + 2 + Math.random() * 3;
         gusts = gusts.filter(function (gu) { return clock - gu.t0 < 14; });
       }
       pushIn *= Math.exp(-dt * 1.6);
       push += (pushIn - push) * Math.min(1, dt * 5);
-      var ramp = smooth((clock - start) / 2.5);
+      var ramp = smooth((clock - start) / 1.6);
       parts.forEach(function (p) {
         // El viento empuja hacia la derecha: en SVG eso es girar en negativo
         var target = -(field(clock, p.px, p.ph, p.k.turb) + push) * p.k.gain * ramp;
@@ -450,6 +450,12 @@
       lastX = e.clientX;
     });
     svg.parentNode.addEventListener('pointerleave', function () { lastX = null; });
+    // En pantallas táctiles, un toque empuja el fruto hacia el lado contrario
+    svg.parentNode.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      var r = svg.getBoundingClientRect();
+      pushIn = Math.max(-.45, Math.min(.45, pushIn + (e.clientX < r.left + r.width * .55 ? .4 : -.4)));
+    }, { passive: true });
     motionHooks.push(function () { run(true); });
     run(true);
     return function () { start = Math.min(start, clock); };
